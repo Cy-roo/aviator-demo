@@ -1,31 +1,37 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Demo - School Project</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aviator - Betika Style</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<div class="top">AVIATOR DEMO <span>TEST MODE - NO REAL MONEY</span></div>
-<div class="balance">Balance: <b id="bal">1000.00</b> Coins | <button onclick="showDeposit()">Deposit</button></div>
-<div class="game">
-<div id="plane">✈️</div>
-<div id="mult">1.00x</div>
-<button onclick="placeBet()">BET 100</button>
-<button onclick="cashOut()">CASH OUT</button>
+<div id="loginScreen" class="screen">
+<div class="loginBox"><h1>Betika<span style="color:#ffd700">!</span> Aviator</h1>
+<p>Enter your phone number and password below to Login to your existing account. Otherwise click on Register with same details to create a new account.</p>
+<label>Phone Number</label><input id="loginPhone" placeholder="e.g. 0712 234567">
+<label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
+<label class="check"><input type="checkbox" checked> Keep me logged in</label>
+<button class="greenBtn" onclick="doLogin()">Login</button>
+<button class="linkBtn" onclick="doRegister()">Don't have an account? Register here</button>
+<p id="loginMsg"></p><p class="small">You are using Betika Kenya - Masters Demo</p></div></div>
+
+<div id="app" class="screen" style="display:none">
+<div class="topbar"><span>✈️ Aviator</span><span id="topBal">0.00 KES</span><button onclick="showProfile()">☰ Profile</button></div>
+<div class="history" id="historyPills"></div>
+<div class="game"><div id="plane">✈️</div><div id="mult">1.00x</div><div id="status">Waiting for next round...</div></div>
+
+<div class="bets">
+<div class="betbox"><div class="tabs"><span>Bet</span><span>Auto</span></div>
+<div class="stakeRow"><button onclick="chgStake(1,-10)">-</button><input id="stake1" value="10.00"><button onclick="chgStake(1,10)">+</button></div>
+<div class="quick"><button onclick="setStake(1,100)">100</button><button onclick="setStake(1,200)">200</button><button onclick="setStake(1,500)">500</button><button onclick="setStake(1,10000)">10,000</button></div>
+<button id="betBtn1" class="betbtn" onclick="placeBet(1)">Bet 10.00 KES</button></div>
+<div class="betbox"><div class="tabs"><span>Bet</span><span>Auto</span></div>
+<div class="stakeRow"><button onclick="chgStake(2,-10)">-</button><input id="stake2" value="10.00"><button onclick="chgStake(2,10)">+</button></div>
+<div class="quick"><button onclick="setStake(2,100)">100</button><button onclick="setStake(2,200)">200</button><button onclick="setStake(2,500)">500</button><button onclick="setStake(2,10000)">10,000</button></div>
+<button id="betBtn2" class="betbtn" onclick="placeBet(2)">Bet 10.00 KES</button></div>
 </div>
-<div id="depositBox" style="display:none">
-<h3>Deposit - School Test Max 10 KES</h3>
-<input id="phone" placeholder="0712345678">
-<input id="amount" placeholder="10" type="number">
-<select id="gateway">
-<option value="optimapay">OptimaPay</option>
-<option value="lipwa">Lipwa</option>
-</select>
-<button onclick="deposit()">Pay with STK Push</button>
-<p id="depMsg"></p>
+
+<div class="tabs2"><button class="active">All Bets</button><button>Previous</button><button>Top</button></div>
+<div id="allBets"></div>
+<div class="profileBtns"><button onclick="showProfile()">💰 Deposit / Withdraw</button><button onclick="logout()">Logout</button></div>
 </div>
-<div id="history">Bet History will show here</div>
-<script src="script.js"></script>
-</body>
-</html>
+
+<div id="profileScreen" class="screen" style="display:none">
+<button onclick="hideProfile()">← Go Back</button>
+<h2 id="profilePhone"></h2>
+<div class="wallet"><div>Balance<br><b id="profBal"></b></
