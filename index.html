@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviator Demo - School Project</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">AVIATOR DEMO <span>TEST MODE - NO REAL MONEY</span></div>
+<div class="balance">Balance: <b id="bal">1000.00</b> Coins | <button onclick="showDeposit()">Deposit</button></div>
+<div class="game">
+<div id="plane">✈️</div>
+<div id="mult">1.00x</div>
+<button onclick="placeBet()">BET 100</button>
+<button onclick="cashOut()">CASH OUT</button>
+</div>
+<div id="depositBox" style="display:none">
+<h3>Deposit - School Test Max 10 KES</h3>
+<input id="phone" placeholder="0712345678">
+<input id="amount" placeholder="10" type="number">
+<select id="gateway">
+<option value="optimapay">OptimaPay</option>
+<option value="lipwa">Lipwa</option>
+</select>
+<button onclick="deposit()">Pay with STK Push</button>
+<p id="depMsg"></p>
+</div>
+<div id="history">Bet History will show here</div>
+<script src="script.js"></script>
+</body>
+</html>
