@@ -16,7 +16,7 @@ export default async function handler(req,res){
         body: JSON.stringify({phone, amount: Number(amount), reference})
       });
       const data = await r.json();
-      return res.json({status:'initiated', message:'OptimaPay STK Push Sent', data});
+      return res.json({status:'initiated', message:'KwetuWin: OptimaPay STK Push Sent', data});
     }
     if(gateway==='lipwa'){
       const r = await fetch('https://pay.lipwa.app/api/payments',{
@@ -28,7 +28,7 @@ export default async function handler(req,res){
         body: JSON.stringify({phone, amount: Number(amount), reference})
       });
       const data = await r.json();
-      return res.json({status:'initiated', message:'Lipwa STK Push Sent', data});
+      return res.json({status:'initiated', message:'KwetuWin: Lipwa STK Push Sent', data});
     }
     return res.status(400).json({message:'Unknown gateway'});
   }catch(e){
