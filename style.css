@@ -1,0 +1,11 @@
+body{background:#0b0e1a;color:white;font-family:sans-serif;text-align:center;margin:0}
+.top{background:#1a1f3a;padding:12px}
+.top span{background:orange;color:black;padding:3px 6px;font-size:11px;border-radius:5px}
+.balance{background:#222;padding:10px}
+.game{padding:30px}
+#plane{font-size:60px}
+#mult{font-size:40px;color:#ffcc00;margin:15px}
+button{background:#ffcc00;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;margin:5px}
+#depositBox{background:#1a1f3a;margin:15px;padding:15px;border-radius:10px}
+input,select{padding:10px;margin:5px;width:85%;border-radius:8px;border:none}
+.history{padding:15px;font-size:13px}
